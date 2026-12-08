@@ -19,17 +19,18 @@ SECURE_HSTS_SECONDS = 3600
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
-HOMOLOGACAO_USUARIO = os.environ["HOMOLOGACAO_USUARIO"]
-HOMOLOGACAO_SENHA = os.environ["HOMOLOGACAO_SENHA"]
-if not HOMOLOGACAO_USUARIO or not HOMOLOGACAO_SENHA:
-    raise ValueError("Preencha as credenciais de acesso à homologação.")
-
 MIDDLEWARE = [
     MIDDLEWARE[0],
-    "config.middleware.AcessoHomologacao",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     *MIDDLEWARE[1:],
 ]
+
+if os.getenv("HOMOLOGACAO_RESTRITA", "").strip().lower() in {"1", "true"}:
+    HOMOLOGACAO_USUARIO = os.getenv("HOMOLOGACAO_USUARIO")
+    HOMOLOGACAO_SENHA = os.getenv("HOMOLOGACAO_SENHA")
+    if not HOMOLOGACAO_USUARIO or not HOMOLOGACAO_SENHA:
+        raise ValueError("Preencha as credenciais de acesso à homologação.")
+    MIDDLEWARE.insert(1, "config.middleware.AcessoHomologacao")
 
 DATABASES = {
     "default": dj_database_url.parse(
