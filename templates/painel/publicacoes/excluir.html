@@ -1,0 +1,15 @@
+{% extends "painel/base.html" %}
+
+{% block title %}Excluir publicação{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-semibold tracking-tight text-portal-950">Excluir publicação</h1>
+<p class="mt-1 text-slate-700">{{ publicacao.processo.titulo }}</p>
+<p class="mt-4">Confirma a exclusão de <strong>{{ publicacao.titulo }}</strong>?</p>
+
+<form method="post" class="mt-6 flex flex-wrap items-center gap-3">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-error rounded-md">Confirmar exclusão</button>
+    <a href="{% url 'painel:publicacoes' publicacao.processo_id %}" class="btn btn-ghost rounded-md">Cancelar</a>
+</form>
+{% endblock %}

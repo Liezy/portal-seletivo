@@ -1,0 +1,38 @@
+{% extends "painel/base.html" %}
+
+{% block title %}{% if editando %}Editar processo{% else %}Novo processo{% endif %}{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-semibold tracking-tight text-portal-950">{% if editando %}Editar processo{% else %}Novo processo{% endif %}</h1>
+
+<form method="post" class="mt-6 max-w-2xl space-y-4">
+    {% csrf_token %}
+    {% if form.errors %}
+    <div class="alert alert-error" role="alert">Revise os campos indicados antes de salvar.</div>
+    {% endif %}
+    {{ form.non_field_errors }}
+    {% for campo in form %}
+        {% if campo.name == "publicado" %}
+        <div>
+            <label class="flex w-fit items-center gap-2 text-sm font-medium">
+                {{ campo }} {{ campo.label }}
+            </label>
+        {% else %}
+        <div>
+            <label for="{{ campo.id_for_label }}" class="mb-1 block text-sm font-medium">{{ campo.label }}</label>
+            {{ campo }}
+        {% endif %}
+            {% if campo.help_text %}
+            <p id="{{ campo.auto_id }}_helptext" class="mt-1 text-sm text-slate-600">{{ campo.help_text }}</p>
+            {% endif %}
+            {% if campo.errors %}
+            <div class="mt-1 text-sm text-red-800">{{ campo.errors }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    <div class="flex flex-wrap items-center gap-3">
+        <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Salvar</button>
+        <a href="{% url 'painel:processos' %}" class="btn btn-ghost rounded-md">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

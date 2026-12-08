@@ -1,0 +1,11 @@
+{% extends "candidatos/formulario.html" %}
+
+{% block title %}Entrar | Portal de Processos Seletivos{% endblock %}
+{% block heading %}Entrar na área do candidato{% endblock %}
+{% block hidden_fields %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{% endblock %}
+{% block submit_label %}Entrar{% endblock %}
+{% block account_link %}
+    Ainda não tem conta? <a class="font-semibold text-portal-700 underline" href="{% url 'candidatos:cadastro' %}">Cadastre-se</a>.
+{% endblock %}

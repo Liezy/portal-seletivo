@@ -1,0 +1,21 @@
+{% extends "candidatos/area.html" %}
+
+{% block title %}Minhas inscrições | Área do candidato{% endblock %}
+{% block titulo_secao %}Minhas inscrições{% endblock %}
+
+{% block secao %}
+<ul class="mt-4 divide-y divide-portal-200 rounded-lg border border-portal-200 bg-white">
+    {% for inscricao in inscricoes %}
+    <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+        <div class="min-w-0">
+            <h3 class="break-words font-semibold text-portal-950">{{ inscricao.processo.titulo }}</h3>
+            <p class="mt-1 break-all text-sm text-slate-600">Protocolo {{ inscricao.protocolo }}</p>
+            <p class="mt-1 text-sm text-slate-600">{{ inscricao.data_inscricao|date:"d/m/Y, H:i" }} · {{ inscricao.get_situacao_display }}</p>
+        </div>
+        <a href="{% url 'inscricoes:comprovante' inscricao.protocolo %}" class="link text-sm font-semibold text-portal-700">Consultar inscrição</a>
+    </li>
+    {% empty %}
+    <li class="px-5 py-4 text-sm text-slate-600">Você ainda não possui inscrições.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

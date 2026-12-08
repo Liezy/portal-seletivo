@@ -1,0 +1,30 @@
+{% extends "painel/base.html" %}
+
+{% block title %}Detalhes do candidato{% endblock %}
+
+{% block content %}
+<a href="{% url 'painel:candidatos' %}" class="link text-sm text-portal-700">Voltar aos candidatos</a>
+<h1 class="mt-3 break-words text-3xl font-semibold tracking-tight text-portal-950">{{ candidato.nome_completo|default:candidato.email }}</h1>
+<dl class="mt-5 grid max-w-2xl gap-4 rounded-lg border border-portal-200 bg-white p-4 text-sm sm:grid-cols-2">
+    <div><dt class="font-semibold text-portal-950">E-mail</dt><dd class="break-all">{{ candidato.email }}</dd></div>
+    <div><dt class="font-semibold text-portal-950">Data de cadastro</dt><dd>{{ candidato.date_joined|date:"d/m/Y" }}</dd></div>
+</dl>
+
+<section class="mt-6" aria-labelledby="titulo-inscricoes">
+    <h2 id="titulo-inscricoes" class="text-xl font-semibold text-portal-950">Inscrições</h2>
+    <ul class="mt-3 divide-y divide-portal-200 rounded-lg border border-portal-200 bg-white">
+        {% for inscricao in inscricoes %}
+        <li class="flex flex-wrap items-center justify-between gap-3 p-4">
+            <div class="min-w-0">
+                <p class="break-words font-semibold text-portal-950">{{ inscricao.processo.titulo }}</p>
+                <p class="mt-1 break-all text-sm text-slate-600">Protocolo {{ inscricao.protocolo }}</p>
+                <p class="mt-1 text-sm text-slate-600">{{ inscricao.data_inscricao|date:"d/m/Y, H:i" }} · {{ inscricao.get_situacao_display }}</p>
+            </div>
+            <a href="{% url 'painel:detalhe_inscricao' inscricao.protocolo %}" aria-label="Ver inscrição em {{ inscricao.processo.titulo }}" class="link text-sm font-semibold text-portal-700">Ver inscrição</a>
+        </li>
+        {% empty %}
+        <li class="p-4 text-sm text-slate-600">Este candidato ainda não possui inscrições.</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

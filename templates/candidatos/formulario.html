@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="mx-auto max-w-lg px-5 py-10 sm:px-8 sm:py-14">
+    <h1 class="text-3xl font-semibold tracking-tight text-portal-950">{% block heading %}{% endblock %}</h1>
+
+    <form method="post" class="campos-auth mt-6 space-y-4">
+        {% csrf_token %}
+        {% block hidden_fields %}{% endblock %}
+
+        {% if form.non_field_errors %}
+        <div role="alert" class="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-900">
+            {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        {% for field in form.visible_fields %}
+        <div>
+            <label for="{{ field.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-portal-950">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+            <div id="{{ field.auto_id }}_helptext" class="mt-1 text-sm text-slate-600 [&_ul]:list-disc [&_ul]:pl-5">{{ field.help_text|safe }}</div>
+            {% endif %}
+            {% if field.errors %}
+            <div class="mt-1 text-sm text-red-800">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn min-h-11 rounded-md border-portal-900 bg-portal-900 text-white hover:bg-portal-700">
+            {% block submit_label %}{% endblock %}
+        </button>
+    </form>
+
+    <p class="mt-5 text-sm text-slate-700">{% block account_link %}{% endblock %}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "painel/base.html" %}
+
+{% block title %}Candidatos{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-semibold tracking-tight text-portal-950">Candidatos</h1>
+<form method="get" class="mt-5 flex flex-wrap items-end gap-2">
+    <div class="w-full sm:w-72">
+        <label for="busca" class="mb-1 block text-sm font-medium">Nome ou e-mail</label>
+        <input type="search" id="busca" name="busca" value="{{ busca }}" class="input w-full">
+    </div>
+    <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Buscar</button>
+    {% if busca %}<a href="{% url 'painel:candidatos' %}" class="btn btn-ghost rounded-md">Limpar</a>{% endif %}
+</form>
+
+{% if candidatos %}
+<div class="mt-5 overflow-x-auto rounded-lg border border-portal-200 bg-white" tabindex="0" role="region" aria-label="Candidatos cadastrados">
+    <table class="table">
+        <thead class="bg-portal-50 text-portal-900">
+            <tr>
+                <th scope="col">Nome</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Data de cadastro</th>
+                <th scope="col">Inscrições</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for candidato in candidatos %}
+            <tr>
+                <th scope="row">
+                    <a href="{% url 'painel:detalhe_candidato' candidato.pk %}" class="link font-semibold text-portal-700">{{ candidato.nome_completo|default:candidato.email }}</a>
+                </th>
+                <td class="break-all">{{ candidato.email }}</td>
+                <td class="whitespace-nowrap">{{ candidato.date_joined|date:"d/m/Y" }}</td>
+                <td class="tabular-nums">{{ candidato.total_inscricoes }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="mt-5 rounded-lg border border-portal-200 bg-white p-5 text-sm text-slate-600">Nenhum candidato encontrado.</p>
+{% endif %}
+{% endblock %}

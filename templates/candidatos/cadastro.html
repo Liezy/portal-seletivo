@@ -1,0 +1,8 @@
+{% extends "candidatos/formulario.html" %}
+
+{% block title %}Cadastro | Portal de Processos Seletivos{% endblock %}
+{% block heading %}Criar conta{% endblock %}
+{% block submit_label %}Cadastrar{% endblock %}
+{% block account_link %}
+    Já tem conta? <a class="font-semibold text-portal-700 underline" href="{% url 'candidatos:login' %}">Entre aqui</a>.
+{% endblock %}

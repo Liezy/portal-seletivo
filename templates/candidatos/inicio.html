@@ -1,0 +1,21 @@
+{% extends "candidatos/area.html" %}
+
+{% block title %}Processos disponíveis | Área do candidato{% endblock %}
+{% block titulo_secao %}Processos disponíveis{% endblock %}
+
+{% block secao %}
+<ul class="mt-4 divide-y divide-portal-200 rounded-lg border border-portal-200 bg-white">
+    {% for processo in processos %}
+    <li class="flex flex-col items-start gap-2 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="min-w-0">
+            <h3 class="break-words font-semibold text-portal-950">{{ processo.titulo }}</h3>
+            <p class="mt-1 text-sm text-slate-600">Inscrições de {{ processo.inicio_inscricoes|date:"d/m/Y" }} a {{ processo.fim_inscricoes|date:"d/m/Y" }}</p>
+        </div>
+        <a href="{% url 'processos:detalhe' processo.slug %}" aria-label="Ver detalhes de {{ processo.titulo }}"
+           class="inline-flex min-h-11 shrink-0 items-center text-sm font-semibold text-portal-700 hover:underline">Ver detalhes <span aria-hidden="true" class="ml-2">→</span></a>
+    </li>
+    {% empty %}
+    <li class="px-5 py-4 text-sm text-slate-600">Nenhum processo com inscrições abertas no momento.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

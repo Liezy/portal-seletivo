@@ -1,0 +1,19 @@
+@import "tailwindcss" source(none);
+@source "../../templates";
+@source "../../painel/templates";
+@plugin "daisyui";
+
+@layer components {
+    .campos-auth input:not([type="hidden"]) {
+        @apply input w-full border-portal-200 bg-white;
+    }
+}
+
+@theme {
+    --color-portal-50: #eef5f0;
+    --color-portal-100: #e1eee5;
+    --color-portal-200: #cddfd3;
+    --color-portal-700: #24523e;
+    --color-portal-900: #12382b;
+    --color-portal-950: #0c2b20;
+}

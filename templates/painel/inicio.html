@@ -1,0 +1,25 @@
+{% extends "painel/base.html" %}
+
+{% block title %}Visão geral{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-semibold tracking-tight text-portal-950">Visão geral</h1>
+<dl class="mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
+    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
+        <dt class="text-sm font-medium text-slate-600">Processos seletivos</dt>
+        <dd id="total-processos" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_processos }}</dd>
+    </div>
+    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
+        <dt class="text-sm font-medium text-slate-600">Publicações</dt>
+        <dd id="total-publicacoes" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_publicacoes }}</dd>
+    </div>
+    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
+        <dt class="text-sm font-medium text-slate-600">Candidatos</dt>
+        <dd id="total-candidatos" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_candidatos }}</dd>
+    </div>
+    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
+        <dt class="text-sm font-medium text-slate-600">Inscrições</dt>
+        <dd id="total-inscricoes" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_inscricoes }}</dd>
+    </div>
+</dl>
+{% endblock %}

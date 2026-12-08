@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ processo.titulo }} | Portal de Processos Seletivos{% endblock %}
+
+{% block content %}
+<header class="border-b border-portal-200 bg-portal-900 text-white">
+    <div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        <a href="{% url 'processos:lista' %}" class="text-sm font-medium text-portal-100 underline underline-offset-4 hover:text-white">
+            <span aria-hidden="true">←</span> Voltar à listagem
+        </a>
+        <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{{ processo.titulo }}</h1>
+    </div>
+</header>
+
+<div class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+    <div class="max-w-3xl leading-relaxed text-slate-700">{{ processo.descricao|linebreaks }}</div>
+
+    <dl class="mt-6 grid gap-4 border-y border-portal-200 py-5 text-sm sm:flex sm:gap-12">
+        <div>
+            <dt class="font-semibold text-portal-950">Situação atual</dt>
+            <dd class="mt-1 text-slate-700">{{ processo.get_situacao_display }}</dd>
+        </div>
+        <div>
+            <dt class="font-semibold text-portal-950">Período de inscrições</dt>
+            <dd class="mt-1 text-slate-700">
+                <time datetime="{{ processo.inicio_inscricoes|date:'Y-m-d' }}">{{ processo.inicio_inscricoes|date:"d/m/Y" }}</time>
+                a
+                <time datetime="{{ processo.fim_inscricoes|date:'Y-m-d' }}">{{ processo.fim_inscricoes|date:"d/m/Y" }}</time>
+            </dd>
+        </div>
+    </dl>
+
+    {% if inscricao %}
+    <a href="{% url 'inscricoes:comprovante' inscricao.protocolo %}" class="btn mt-5 rounded-md border-portal-700 text-portal-900">
+        Consultar minha inscrição
+    </a>
+    {% elif processo.inscricoes_abertas %}
+        {% if request.user.is_authenticated %}
+            {% url 'inscricoes:confirmar' processo.slug as destino_inscricao %}
+        {% else %}
+            {% url 'candidatos:login' as login_url %}
+            {% url 'processos:detalhe' processo.slug as detalhe_url %}
+        {% endif %}
+    <a href="{% if destino_inscricao %}{{ destino_inscricao }}{% else %}{{ login_url }}?next={{ detalhe_url|urlencode }}{% endif %}"
+       class="btn mt-5 rounded-md bg-portal-900 text-white hover:bg-portal-700">Realizar inscrição</a>
+    {% endif %}
+
+    <section aria-labelledby="titulo-publicacoes" class="mt-8 pb-4">
+        <h2 id="titulo-publicacoes" class="text-xl font-semibold tracking-tight text-portal-950">Publicações</h2>
+        <ul class="mt-3 divide-y divide-portal-200 border-y border-portal-200">
+            {% for publicacao in processo.publicacoes.all %}
+            <li class="flex flex-col gap-1 py-4 text-sm sm:flex-row sm:items-baseline sm:gap-6">
+                <time datetime="{{ publicacao.data_publicacao|date:'Y-m-d' }}" class="shrink-0 text-slate-600 tabular-nums">{{ publicacao.data_publicacao|date:"d/m/Y" }}</time>
+                <a href="{% if publicacao.arquivo %}{% url 'processos:arquivo_publicacao' processo.slug publicacao.pk %}{% else %}{{ publicacao.link_externo }}{% endif %}"
+                   class="font-semibold text-portal-700 underline underline-offset-4 hover:text-portal-950">
+                    {{ publicacao.titulo }}
+                </a>
+            </li>
+            {% empty %}
+            <li class="py-4 text-sm text-slate-600">Nenhuma publicação disponível.</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "candidatos/area.html" %}
+
+{% block title %}Meus dados | Área do candidato{% endblock %}
+{% block titulo_secao %}Meus dados{% endblock %}
+
+{% block secao %}
+<form method="post" class="mt-4 max-w-lg space-y-4">
+    {% csrf_token %}
+    <div>
+        <label for="{{ form.nome_completo.id_for_label }}" class="mb-1 block text-sm font-medium text-portal-950">{{ form.nome_completo.label }}</label>
+        {{ form.nome_completo }}
+        {% if form.nome_completo.errors %}
+        <div role="alert" class="mt-1 text-sm text-red-800">{{ form.nome_completo.errors }}</div>
+        {% endif %}
+    </div>
+    <dl class="rounded-lg border border-portal-200 bg-portal-50 px-4 py-3 text-sm">
+        <dt class="font-medium text-portal-950">E-mail cadastrado</dt>
+        <dd class="mt-1 break-words text-slate-700">{{ request.user.email }}</dd>
+    </dl>
+    <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Salvar nome</button>
+</form>
+{% endblock %}

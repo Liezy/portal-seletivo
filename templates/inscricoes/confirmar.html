@@ -1,0 +1,22 @@
+{% extends "candidatos/area.html" %}
+
+{% block title %}Inscrição | Área do candidato{% endblock %}
+{% block titulo_secao %}{% if pode_confirmar %}Confirmar inscrição{% else %}Inscrição indisponível{% endif %}{% endblock %}
+
+{% block secao %}
+<p class="mt-2 font-semibold text-portal-900">{{ processo.titulo }}</p>
+{% if pode_confirmar %}
+<dl class="mt-4 max-w-lg space-y-3 rounded-lg border border-portal-200 bg-white p-4 text-sm">
+    <div><dt class="font-medium">Nome completo</dt><dd>{{ request.user.nome_completo }}</dd></div>
+    <div><dt class="font-medium">E-mail</dt><dd class="break-all">{{ request.user.email }}</dd></div>
+</dl>
+<form method="post" class="mt-5 flex flex-wrap items-center gap-3">
+    {% csrf_token %}
+    <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Confirmar inscrição</button>
+    <a href="{% url 'processos:detalhe' processo.slug %}" class="btn btn-ghost rounded-md">Voltar ao processo</a>
+</form>
+{% else %}
+<p class="mt-4 text-sm text-slate-700">Este processo está fora do período de inscrições ou deixou de aceitar novas inscrições.</p>
+<a href="{% url 'processos:detalhe' processo.slug %}" class="link mt-4 inline-block text-sm text-portal-700">Voltar ao processo</a>
+{% endif %}
+{% endblock %}
