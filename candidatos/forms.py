@@ -10,17 +10,22 @@ class CadastroForm(BaseUserCreationForm):
         fields = ("nome_completo", "email")
         widgets = {
             "nome_completo": forms.TextInput(attrs={"autocomplete": "name"}),
-            "email": forms.EmailInput(attrs={"autocomplete": "email"}),
+            "email": forms.EmailInput(attrs={"autocomplete": "email", "spellcheck": "false"}),
         }
 
     def clean_email(self):
         return self.cleaned_data["email"].lower()
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].widget.attrs.pop("autofocus", None)
+        self.fields["password2"].help_text = ""
+
 
 class LoginForm(AuthenticationForm):
     username = forms.EmailField(
         label="E-mail",
-        widget=forms.EmailInput(attrs={"autofocus": True, "autocomplete": "username"}),
+        widget=forms.EmailInput(attrs={"autocomplete": "username", "spellcheck": "false"}),
     )
 
 

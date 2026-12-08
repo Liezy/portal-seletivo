@@ -3,23 +3,32 @@
 {% block title %}Visão geral{% endblock %}
 
 {% block content %}
-<h1 class="text-3xl font-semibold tracking-tight text-portal-950">Visão geral</h1>
-<dl class="mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
-    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
-        <dt class="text-sm font-medium text-slate-600">Processos seletivos</dt>
-        <dd id="total-processos" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_processos }}</dd>
+<h1 class="produto-titulo">Visão geral</h1>
+<dl class="produto-indicadores mt-6">
+    <div>
+        <dt class="text-sm font-medium text-neutral">Processos seletivos</dt>
+        <dd id="total-processos">{{ total_processos }}</dd>
     </div>
-    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
-        <dt class="text-sm font-medium text-slate-600">Publicações</dt>
-        <dd id="total-publicacoes" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_publicacoes }}</dd>
+    <div>
+        <dt class="text-sm font-medium text-neutral">Publicações</dt>
+        <dd id="total-publicacoes">{{ total_publicacoes }}</dd>
     </div>
-    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
-        <dt class="text-sm font-medium text-slate-600">Candidatos</dt>
-        <dd id="total-candidatos" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_candidatos }}</dd>
+    <div>
+        <dt class="text-sm font-medium text-neutral">Candidatos</dt>
+        <dd id="total-candidatos">{{ total_candidatos }}</dd>
     </div>
-    <div class="rounded-lg border border-portal-200 bg-white px-5 py-4">
-        <dt class="text-sm font-medium text-slate-600">Inscrições</dt>
-        <dd id="total-inscricoes" class="mt-2 text-3xl font-semibold text-portal-900 tabular-nums">{{ total_inscricoes }}</dd>
+    <div>
+        <dt class="text-sm font-medium text-neutral">Inscrições</dt>
+        <dd id="total-inscricoes">{{ total_inscricoes }}</dd>
     </div>
 </dl>
+<section class="mt-8" aria-labelledby="titulo-tarefas">
+    <h2 id="titulo-tarefas" class="produto-subtitulo">Tarefas do painel</h2>
+    <ul class="produto-lista mt-3">
+        <li><a href="{% url 'painel:novo_processo' %}" class="produto-tarefa">Cadastrar processo {% include "processos/icones.html" with nome="avancar" only %}</a></li>
+        <li><a href="{% url 'painel:inscricoes' %}" class="produto-tarefa">Analisar inscrições {% include "processos/icones.html" with nome="avancar" only %}</a></li>
+        <li><a href="{% url 'painel:candidatos' %}" class="produto-tarefa">Consultar candidatos {% include "processos/icones.html" with nome="avancar" only %}</a></li>
+        <li><a href="{% url 'painel:processos' %}" class="produto-tarefa">Gerenciar processos e publicações {% include "processos/icones.html" with nome="avancar" only %}</a></li>
+    </ul>
+</section>
 {% endblock %}

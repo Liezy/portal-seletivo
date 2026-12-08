@@ -1,0 +1,3 @@
+<span class="{% if publico %}site-publico-situacao {% if processo.situacao == 'abertos' %}text-success{% elif processo.situacao == 'em-andamento' %}text-warning{% else %}text-neutral{% endif %}{% else %}badge badge-soft min-w-28 font-medium {% if processo.situacao == 'abertos' %}badge-success{% elif processo.situacao == 'em-andamento' %}badge-warning{% else %}badge-neutral{% endif %}{% endif %}">
+    {{ processo.get_situacao_display }}
+</span>

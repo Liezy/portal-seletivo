@@ -1,68 +1,47 @@
 {% load static %}
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="institucional">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Painel administrativo{% endblock %} | Portal de Processos Seletivos</title>
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/tema.js' %}"></script>
+    <script src="{% static 'js/componentes.js' %}" defer></script>
 </head>
-<body class="flex min-h-screen flex-col bg-[#fafbf9] text-slate-900 antialiased">
-    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">
+<body class="produto-admin flex min-h-screen flex-col">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-base-100 focus:p-3">
         Ir para o conteúdo
     </a>
-    <header class="border-b border-white/15 bg-portal-950 text-white">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
-            <a href="{% url 'painel:inicio' %}" class="font-semibold tracking-tight">Painel administrativo</a>
-            <div class="flex flex-wrap items-center gap-x-4 text-sm">
-                <span class="text-portal-100">{{ request.user.nome_completo }}</span>
+    <header class="site-publico-header relative z-30 border-b border-base-300 bg-base-100 text-portal-950">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-8 lg:py-4">
+            <a href="{% url 'painel:inicio' %}" class="min-w-0 font-semibold tracking-tight">Painel administrativo</a>
+            <div class="flex min-w-0 shrink-0 items-center gap-3 text-sm lg:shrink">
+                <span class="hidden min-w-0 [overflow-wrap:anywhere] text-neutral lg:block">{{ request.user.nome_completo }}</span>
+                <details class="portal-disclosure relative lg:hidden" data-disclosure>
+                    <summary class="portal-summary inline-flex min-h-11 items-center gap-1.5 font-medium">
+                        Menu {% include "processos/icones.html" with nome="expandir" only %}
+                    </summary>
+                    <div class="absolute top-full right-0 z-20 mt-2 w-56 max-w-[calc(100vw-2rem)] rounded-md border border-base-300 bg-base-100 p-2 text-base-content">
+                        {% include "painel/navegacao.html" %}
+                    </div>
+                </details>
+                {% include "componentes/tema.html" %}
                 <form action="{% url 'candidatos:logout' %}" method="post">
                     {% csrf_token %}
-                    <button type="submit" class="btn btn-sm min-h-9 border-white/30 bg-transparent text-white shadow-none hover:bg-portal-700">Sair</button>
+                    <button type="submit" class="btn btn-ghost btn-sm min-h-11 min-w-11">Sair</button>
                 </form>
             </div>
         </div>
     </header>
 
-    <div class="mx-auto grid w-full max-w-7xl flex-1 md:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside class="border-b border-portal-200 bg-white px-5 py-4 md:border-r md:border-b-0 md:px-4 md:py-8">
-            <nav aria-label="Navegação do painel">
-                <ul class="menu w-full gap-1 p-0 sm:max-md:grid sm:max-md:grid-cols-2">
-                    <li>
-                        <a href="{% url 'painel:inicio' %}"
-                           {% if request.resolver_match.view_name == 'painel:inicio' %}aria-current="page"{% endif %}
-                           class="min-h-10 font-semibold text-portal-900 aria-[current=page]:bg-portal-100">Visão geral</a>
-                    </li>
-                    <li>
-                        {% url 'painel:processos' as processos_url %}
-                        <a href="{{ processos_url }}"
-                           {% if request.resolver_match.view_name == 'painel:processos' %}aria-current="page"{% elif processos_url in request.path %}aria-current="location"{% endif %}
-                           class="min-h-10 text-portal-900 aria-[current=page]:bg-portal-100 aria-[current=location]:bg-portal-100">Processos seletivos</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'painel:inscricoes' %}"
-                           {% if request.resolver_match.view_name == 'painel:inscricoes' %}aria-current="page"{% elif request.resolver_match.view_name == 'painel:detalhe_inscricao' %}aria-current="location"{% endif %}
-                           class="min-h-10 text-portal-900 aria-[current=page]:bg-portal-100 aria-[current=location]:bg-portal-100">Inscrições</a>
-                    </li>
-                    <li>
-                        <a href="{% url 'painel:candidatos' %}"
-                           {% if request.resolver_match.view_name == 'painel:candidatos' %}aria-current="page"{% elif request.resolver_match.view_name == 'painel:detalhe_candidato' %}aria-current="location"{% endif %}
-                           class="min-h-10 text-portal-900 aria-[current=page]:bg-portal-100 aria-[current=location]:bg-portal-100">Candidatos</a>
-                    </li>
-                    <li><a href="{% url 'processos:lista' %}" class="min-h-10 text-portal-700">Portal público</a></li>
-                </ul>
-            </nav>
+    <div class="mx-auto grid w-full max-w-7xl flex-1 grid-cols-[minmax(0,1fr)] lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+        <aside class="produto-admin-lateral hidden px-4 py-6 lg:block">
+            {% include "painel/navegacao.html" %}
         </aside>
 
-        <main id="conteudo" tabindex="-1" class="px-5 py-8 sm:px-8 md:py-10">
-            {% if messages %}
-            <ul class="mb-5 space-y-2">
-                {% for message in messages %}
-                <li class="alert {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-error{% else %}alert-success{% endif %}"
-                    role="{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert{% else %}status{% endif %}">{{ message }}</li>
-                {% endfor %}
-            </ul>
-            {% endif %}
+        <main id="conteudo" tabindex="-1" class="min-w-0 bg-base-100 px-4 py-6 [overflow-wrap:anywhere] sm:px-8 lg:px-10 lg:py-9">
+            {% include "componentes/mensagens.html" %}
             {% block content %}{% endblock %}
         </main>
     </div>

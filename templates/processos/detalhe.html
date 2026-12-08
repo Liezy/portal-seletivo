@@ -1,65 +1,84 @@
-{% extends "base.html" %}
+{% extends "processos/base.html" %}
 
 {% block title %}{{ processo.titulo }} | Portal de Processos Seletivos{% endblock %}
 
 {% block content %}
-<header class="border-b border-portal-200 bg-portal-900 text-white">
-    <div class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-        <a href="{% url 'processos:lista' %}" class="text-sm font-medium text-portal-100 underline underline-offset-4 hover:text-white">
-            <span aria-hidden="true">←</span> Voltar à listagem
-        </a>
-        <h1 class="mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">{{ processo.titulo }}</h1>
+<div class="border-b border-base-300 bg-portal-50">
+    <div class="site-publico-container pt-4 pb-6 sm:pt-5 sm:pb-8">
+        <nav aria-label="Retorno à listagem">
+            <a href="{% url 'processos:lista' %}#consulta" class="site-publico-link inline-flex min-h-11 items-center gap-2 text-sm font-semibold">
+                {% include "processos/icones.html" with nome="voltar" only %} Todos os processos
+            </a>
+        </nav>
+        <h1 class="site-publico-titulo mt-2 max-w-4xl break-words">{{ processo.titulo }}</h1>
+        <p class="mt-3 text-sm text-neutral">Situação do processo: {% include "componentes/situacao_processo.html" with processo=processo publico=True only %}</p>
     </div>
-</header>
+</div>
 
-<div class="mx-auto max-w-6xl px-5 py-8 sm:px-8">
-    <div class="max-w-3xl leading-relaxed text-slate-700">{{ processo.descricao|linebreaks }}</div>
-
-    <dl class="mt-6 grid gap-4 border-y border-portal-200 py-5 text-sm sm:flex sm:gap-12">
-        <div>
-            <dt class="font-semibold text-portal-950">Situação atual</dt>
-            <dd class="mt-1 text-slate-700">{{ processo.get_situacao_display }}</dd>
+<div class="site-publico-container grid items-start gap-7 pt-6 pb-10 sm:pt-8 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-12">
+    <section aria-labelledby="titulo-inscricoes" class="min-w-0 border border-base-300 bg-base-200 p-4 sm:p-5 lg:sticky lg:top-5 lg:col-start-2 lg:row-start-1">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="titulo-inscricoes" class="text-lg font-semibold tracking-tight text-portal-950">Inscrições</h2>
         </div>
-        <div>
-            <dt class="font-semibold text-portal-950">Período de inscrições</dt>
-            <dd class="mt-1 text-slate-700">
-                <time datetime="{{ processo.inicio_inscricoes|date:'Y-m-d' }}">{{ processo.inicio_inscricoes|date:"d/m/Y" }}</time>
-                a
-                <time datetime="{{ processo.fim_inscricoes|date:'Y-m-d' }}">{{ processo.fim_inscricoes|date:"d/m/Y" }}</time>
-            </dd>
-        </div>
-    </dl>
-
-    {% if inscricao %}
-    <a href="{% url 'inscricoes:comprovante' inscricao.protocolo %}" class="btn mt-5 rounded-md border-portal-700 text-portal-900">
-        Consultar minha inscrição
-    </a>
-    {% elif processo.inscricoes_abertas %}
-        {% if request.user.is_authenticated %}
-            {% url 'inscricoes:confirmar' processo.slug as destino_inscricao %}
-        {% else %}
-            {% url 'candidatos:login' as login_url %}
-            {% url 'processos:detalhe' processo.slug as detalhe_url %}
+        <dl class="mt-4 grid grid-cols-2 gap-x-3 gap-y-1 border-y border-base-300 py-3 text-sm">
+            <div>
+                <dt class="text-neutral">Início</dt>
+                <dd class="mt-1 font-semibold tabular-nums"><time datetime="{{ processo.inicio_inscricoes|date:'Y-m-d' }}">{{ processo.inicio_inscricoes|date:"d/m/Y" }}</time></dd>
+            </div>
+            <div>
+                <dt class="text-neutral">Encerramento</dt>
+                <dd class="mt-1 font-semibold tabular-nums"><time datetime="{{ processo.fim_inscricoes|date:'Y-m-d' }}">{{ processo.fim_inscricoes|date:"d/m/Y" }}</time></dd>
+            </div>
+        </dl>
+        <p class="mt-3 text-sm text-neutral">{% include "processos/disponibilidade.html" %}</p>
+        {% if inscricao %}
+        <a href="{% url 'inscricoes:comprovante' inscricao.protocolo %}" class="btn btn-outline btn-primary mt-4 min-h-11 w-full sm:w-auto lg:w-full">Consultar minha inscrição</a>
+        {% elif processo.inscricoes_abertas %}
+            {% if request.user.is_authenticated %}
+                {% url 'inscricoes:confirmar' processo.slug as destino_inscricao %}
+            {% else %}
+                {% url 'candidatos:login' as login_url %}
+                {% url 'processos:detalhe' processo.slug as detalhe_url %}
+            {% endif %}
+        <a href="{% if destino_inscricao %}{{ destino_inscricao }}{% else %}{{ login_url }}?next={{ detalhe_url|urlencode }}{% endif %}"
+           class="btn btn-primary mt-4 min-h-11 w-full sm:w-auto lg:w-full">
+            Realizar inscrição
+        </a>
         {% endif %}
-    <a href="{% if destino_inscricao %}{{ destino_inscricao }}{% else %}{{ login_url }}?next={{ detalhe_url|urlencode }}{% endif %}"
-       class="btn mt-5 rounded-md bg-portal-900 text-white hover:bg-portal-700">Realizar inscrição</a>
-    {% endif %}
-
-    <section aria-labelledby="titulo-publicacoes" class="mt-8 pb-4">
-        <h2 id="titulo-publicacoes" class="text-xl font-semibold tracking-tight text-portal-950">Publicações</h2>
-        <ul class="mt-3 divide-y divide-portal-200 border-y border-portal-200">
-            {% for publicacao in processo.publicacoes.all %}
-            <li class="flex flex-col gap-1 py-4 text-sm sm:flex-row sm:items-baseline sm:gap-6">
-                <time datetime="{{ publicacao.data_publicacao|date:'Y-m-d' }}" class="shrink-0 text-slate-600 tabular-nums">{{ publicacao.data_publicacao|date:"d/m/Y" }}</time>
-                <a href="{% if publicacao.arquivo %}{% url 'processos:arquivo_publicacao' processo.slug publicacao.pk %}{% else %}{{ publicacao.link_externo }}{% endif %}"
-                   class="font-semibold text-portal-700 underline underline-offset-4 hover:text-portal-950">
-                    {{ publicacao.titulo }}
-                </a>
-            </li>
-            {% empty %}
-            <li class="py-4 text-sm text-slate-600">Nenhuma publicação disponível.</li>
-            {% endfor %}
-        </ul>
     </section>
+
+    <div class="min-w-0 space-y-9 lg:col-start-1 lg:row-start-1">
+        <section aria-labelledby="titulo-descricao">
+            <h2 id="titulo-descricao" class="text-xl font-semibold tracking-tight text-portal-950">Sobre o processo</h2>
+            <div class="mt-3 max-w-prose space-y-3 break-words leading-relaxed text-neutral">{{ processo.descricao|linebreaks }}</div>
+        </section>
+
+        <section aria-labelledby="titulo-publicacoes">
+            <h2 id="titulo-publicacoes" class="produto-subtitulo">Editais e publicações</h2>
+            <ul class="mt-3 divide-y divide-base-300 border-y border-base-300">
+                {% for publicacao in processo.publicacoes.all %}
+                <li>
+                    <a href="{% if publicacao.arquivo %}{% url 'processos:arquivo_publicacao' processo.slug publicacao.pk %}{% else %}{{ publicacao.link_externo }}{% endif %}"
+                       aria-labelledby="publicacao-{{ publicacao.pk }}-titulo publicacao-{{ publicacao.pk }}-acao"
+                       class="site-publico-linha group grid items-center gap-x-4 gap-y-1 px-2 py-3.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:px-3">
+                        <span class="min-w-0">
+                            <span id="publicacao-{{ publicacao.pk }}-titulo" class="block break-words font-semibold text-portal-950 group-hover:underline">{{ publicacao.titulo }}</span>
+                            <time datetime="{{ publicacao.data_publicacao|date:'Y-m-d' }}" class="mt-1 block text-sm text-neutral tabular-nums">{{ publicacao.data_publicacao|date:"d/m/Y" }}</time>
+                        </span>
+                        <span id="publicacao-{{ publicacao.pk }}-acao" class="inline-flex items-center gap-1.5 text-sm font-semibold text-portal-700">
+                            {% if publicacao.arquivo %}
+                                Baixar arquivo {% include "processos/icones.html" with nome="baixar" only %}
+                            {% else %}
+                                Abrir link {% include "processos/icones.html" with nome="externo" only %}
+                            {% endif %}
+                        </span>
+                    </a>
+                </li>
+                {% empty %}
+                <li class="py-4 text-sm text-neutral">Nenhuma publicação disponível.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
 </div>
 {% endblock %}

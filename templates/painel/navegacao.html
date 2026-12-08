@@ -1,0 +1,12 @@
+<nav aria-label="Navegação do painel">
+    {% with atual=request.resolver_match.view_name %}
+    {% url 'painel:processos' as processos_url %}
+    <ul class="produto-nav-admin">
+        <li><a href="{% url 'painel:inicio' %}" {% if atual == 'painel:inicio' %}aria-current="page"{% endif %}>Visão geral</a></li>
+        <li><a href="{{ processos_url }}" {% if atual == 'painel:processos' %}aria-current="page"{% elif processos_url in request.path %}aria-current="location"{% endif %}>Processos seletivos</a></li>
+        <li><a href="{% url 'painel:inscricoes' %}" {% if atual == 'painel:inscricoes' %}aria-current="page"{% elif atual == 'painel:detalhe_inscricao' %}aria-current="location"{% endif %}>Inscrições</a></li>
+        <li><a href="{% url 'painel:candidatos' %}" {% if atual == 'painel:candidatos' %}aria-current="page"{% elif atual == 'painel:detalhe_candidato' %}aria-current="location"{% endif %}>Candidatos</a></li>
+        <li><a href="{% url 'processos:lista' %}">Portal público</a></li>
+    </ul>
+    {% endwith %}
+</nav>

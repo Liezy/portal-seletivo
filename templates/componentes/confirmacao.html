@@ -1,0 +1,17 @@
+<a href="{{ destino }}" data-confirmacao="{{ dialogo_id }}" class="link text-error" aria-label="{{ rotulo }}">{{ acao }}</a>
+
+<dialog id="{{ dialogo_id }}" class="modal portal-dialog" aria-labelledby="{{ dialogo_id }}-titulo" aria-describedby="{{ dialogo_id }}-descricao" hidden>
+    <div class="modal-box w-[calc(100%-2rem)] max-w-md overscroll-contain rounded-box border border-base-300 p-5 sm:p-6">
+        <h2 id="{{ dialogo_id }}-titulo" class="text-xl font-semibold tracking-tight">{{ titulo }}</h2>
+        <p id="{{ dialogo_id }}-descricao" class="mt-2 break-words text-sm text-neutral">{{ descricao }}</p>
+        <div class="mt-5 flex flex-wrap justify-end gap-2">
+            <form method="dialog">
+                <button autofocus class="btn btn-ghost min-h-11">Cancelar</button>
+            </form>
+            <form method="post" action="{{ destino }}" data-envio>
+                {% csrf_token %}
+                <button type="submit" class="btn btn-error min-h-11" data-texto-envio="Excluindo…">Confirmar exclusão</button>
+            </form>
+        </div>
+    </div>
+</dialog>

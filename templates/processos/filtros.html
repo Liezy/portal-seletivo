@@ -1,0 +1,11 @@
+<ul class="{% if horizontal %}flex flex-wrap gap-x-5 border-b border-base-300{% else %}space-y-0.5{% endif %}">
+    {% for valor, rotulo, total in filtros %}
+    <li>
+        <a href="{% url 'processos:lista' %}{% if valor %}?situacao={{ valor }}{% endif %}#consulta"
+           {% if valor == filtro_atual %}aria-current="true"{% endif %}
+           class="{% if horizontal %}produto-filtro-horizontal{% else %}site-publico-filtro border-l-2 px-3{% endif %} flex min-h-11 items-center justify-between gap-2 py-2 text-sm">
+            <span>{{ rotulo }}</span><span class="text-xs text-neutral tabular-nums">{{ total }}</span>
+        </a>
+    </li>
+    {% endfor %}
+</ul>

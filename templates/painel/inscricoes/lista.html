@@ -3,28 +3,28 @@
 {% block title %}Inscrições{% endblock %}
 
 {% block content %}
-<h1 class="text-3xl font-semibold tracking-tight text-portal-950">Inscrições</h1>
-<form method="get" class="mt-5 grid max-w-4xl items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
+<h1 class="produto-titulo">Inscrições</h1>
+<form method="get" class="produto-filtros mt-5 grid max-w-4xl items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
     {% for campo in filtro %}
     <div class="min-w-0">
         <label for="{{ campo.id_for_label }}" class="mb-1 block text-sm font-medium">{{ campo.label }}</label>
         {{ campo }}
         {% if campo.errors %}
-        <div class="mt-1 text-sm text-red-800">{{ campo.errors }}</div>
+        <div class="mt-1 text-sm text-error">{{ campo.errors }}</div>
         {% endif %}
     </div>
     {% endfor %}
     <div class="flex flex-wrap gap-2 sm:pt-6">
-        <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Filtrar</button>
+        <button type="submit" class="btn rounded-md btn-primary">Filtrar</button>
         {% if filtro.is_bound %}<a href="{% url 'painel:inscricoes' %}" class="btn btn-ghost rounded-md">Limpar</a>{% endif %}
     </div>
 </form>
 
 {% if inscricoes %}
-<div class="mt-5 overflow-x-auto rounded-lg border border-portal-200 bg-white" tabindex="0" role="region" aria-label="Inscrições cadastradas">
-    <table class="table">
-        <thead class="bg-portal-50 text-portal-900">
-            <tr>
+<div class="produto-painel mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="Inscrições cadastradas">
+    <table class="table painel-tabela" role="table">
+        <thead class="bg-portal-50 text-portal-900" role="rowgroup">
+            <tr role="row">
                 <th scope="col">Protocolo</th>
                 <th scope="col">Candidato</th>
                 <th scope="col">Processo seletivo</th>
@@ -32,22 +32,22 @@
                 <th scope="col">Situação</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             {% for inscricao in inscricoes %}
-            <tr>
-                <th scope="row" class="min-w-40 font-semibold">
+            <tr role="row">
+                <th scope="row" role="rowheader" class="font-semibold lg:min-w-40">
                     <a href="{% url 'painel:detalhe_inscricao' inscricao.protocolo %}" class="link break-all text-portal-700">{{ inscricao.protocolo }}</a>
                 </th>
-                <td>{{ inscricao.candidato.nome_completo }}</td>
-                <td>{{ inscricao.processo.titulo }}</td>
-                <td class="whitespace-nowrap">{{ inscricao.data_inscricao|date:"d/m/Y, H:i" }}</td>
-                <td>{{ inscricao.get_situacao_display }}</td>
+                <td role="cell">{{ inscricao.candidato.nome_completo }}</td>
+                <td role="cell">{{ inscricao.processo.titulo }}</td>
+                <td role="cell" class="lg:whitespace-nowrap">{{ inscricao.data_inscricao|date:"d/m/Y, H:i" }}</td>
+                <td role="cell">{{ inscricao.get_situacao_display }}</td>
             </tr>
             {% endfor %}
         </tbody>
     </table>
 </div>
 {% else %}
-<p class="mt-5 rounded-lg border border-portal-200 bg-white p-5 text-sm text-slate-600">Nenhuma inscrição encontrada.</p>
+<p class="produto-painel mt-5 p-5 text-sm text-neutral">Nenhuma inscrição encontrada.</p>
 {% endif %}
 {% endblock %}

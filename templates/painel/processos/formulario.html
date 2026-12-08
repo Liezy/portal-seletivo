@@ -3,36 +3,36 @@
 {% block title %}{% if editando %}Editar processo{% else %}Novo processo{% endif %}{% endblock %}
 
 {% block content %}
-<h1 class="text-3xl font-semibold tracking-tight text-portal-950">{% if editando %}Editar processo{% else %}Novo processo{% endif %}</h1>
+<h1 class="produto-titulo">{% if editando %}Editar processo{% else %}Novo processo{% endif %}</h1>
 
-<form method="post" class="mt-6 max-w-2xl space-y-4">
+<form method="post" class="produto-form mt-6 space-y-4" data-envio data-status-envio="status-formulario">
     {% csrf_token %}
     {% if form.errors %}
-    <div class="alert alert-error" role="alert">Revise os campos indicados antes de salvar.</div>
+    <div class="alert alert-error alert-soft" role="alert">Revise os campos indicados antes de salvar.</div>
     {% endif %}
     {{ form.non_field_errors }}
-    {% for campo in form %}
-        {% if campo.name == "publicado" %}
-        <div>
-            <label class="flex w-fit items-center gap-2 text-sm font-medium">
-                {{ campo }} {{ campo.label }}
-            </label>
-        {% else %}
-        <div>
-            <label for="{{ campo.id_for_label }}" class="mb-1 block text-sm font-medium">{{ campo.label }}</label>
-            {{ campo }}
-        {% endif %}
-            {% if campo.help_text %}
-            <p id="{{ campo.auto_id }}_helptext" class="mt-1 text-sm text-slate-600">{{ campo.help_text }}</p>
-            {% endif %}
-            {% if campo.errors %}
-            <div class="mt-1 text-sm text-red-800">{{ campo.errors }}</div>
-            {% endif %}
+    <fieldset class="min-w-0">
+        <legend class="produto-subtitulo mb-4">Informações do processo</legend>
+        <div class="grid gap-4 sm:grid-cols-2">
+            {% include "componentes/campo.html" with campo=form.titulo only %}
+            {% include "componentes/campo.html" with campo=form.slug only %}
+            <div class="sm:col-span-2">{% include "componentes/campo.html" with campo=form.descricao only %}</div>
         </div>
-    {% endfor %}
-    <div class="flex flex-wrap items-center gap-3">
-        <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Salvar</button>
+    </fieldset>
+    <fieldset class="min-w-0 border-t border-base-300 pt-5">
+        <legend class="sr-only">Inscrições e visibilidade</legend>
+        <h2 class="produto-subtitulo mb-4" aria-hidden="true">Inscrições e visibilidade</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+            {% include "componentes/campo.html" with campo=form.inicio_inscricoes only %}
+            {% include "componentes/campo.html" with campo=form.fim_inscricoes only %}
+            {% include "componentes/campo.html" with campo=form.situacao only %}
+            {% include "componentes/campo.html" with campo=form.publicado only %}
+        </div>
+    </fieldset>
+    <div class="flex flex-wrap items-center gap-3 border-t border-base-300 pt-4">
+        <button type="submit" class="btn btn-primary min-h-11" data-texto-envio="Salvando…">Salvar</button>
         <a href="{% url 'painel:processos' %}" class="btn btn-ghost rounded-md">Cancelar</a>
     </div>
 </form>
+<p id="status-formulario" class="sr-only" role="status"></p>
 {% endblock %}

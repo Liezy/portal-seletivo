@@ -3,30 +3,22 @@
 {% block title %}{% if editando %}Editar publicação{% else %}Nova publicação{% endif %}{% endblock %}
 
 {% block content %}
-<h1 class="text-3xl font-semibold tracking-tight text-portal-950">{% if editando %}Editar publicação{% else %}Nova publicação{% endif %}</h1>
-<p class="mt-1 text-slate-700">{{ processo.titulo }}</p>
+<h1 class="produto-titulo">{% if editando %}Editar publicação{% else %}Nova publicação{% endif %}</h1>
+<p class="mt-1 text-neutral">{{ processo.titulo }}</p>
 
-<form method="post" enctype="multipart/form-data" class="mt-6 max-w-2xl space-y-4">
+<form method="post" enctype="multipart/form-data" class="produto-form mt-6 space-y-4" data-envio data-status-envio="status-formulario">
     {% csrf_token %}
     {% if form.errors %}
-    <div class="alert alert-error" role="alert">Revise os campos indicados antes de salvar.</div>
+    <div class="alert alert-error alert-soft" role="alert">Revise os campos indicados antes de salvar.</div>
     {% endif %}
     {{ form.non_field_errors }}
     {% for campo in form %}
-    <div>
-        <label for="{{ campo.id_for_label }}" class="mb-1 block text-sm font-medium">{{ campo.label }}</label>
-        {{ campo }}
-        {% if campo.help_text %}
-        <p id="{{ campo.auto_id }}_helptext" class="mt-1 text-sm text-slate-600">{{ campo.help_text }}</p>
-        {% endif %}
-        {% if campo.errors %}
-        <div class="mt-1 text-sm text-red-800">{{ campo.errors }}</div>
-        {% endif %}
-    </div>
+    {% include "componentes/campo.html" with campo=campo only %}
     {% endfor %}
     <div class="flex flex-wrap items-center gap-3">
-        <button type="submit" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Salvar</button>
+        <button type="submit" class="btn btn-primary min-h-11" data-texto-envio="Salvando…">Salvar</button>
         <a href="{% url 'painel:publicacoes' processo.pk %}" class="btn btn-ghost rounded-md">Cancelar</a>
     </div>
 </form>
+<p id="status-formulario" class="sr-only" role="status"></p>
 {% endblock %}

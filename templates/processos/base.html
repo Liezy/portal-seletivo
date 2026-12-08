@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR" data-theme="institucional">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Processos seletivos | Portal de Processos Seletivos{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/tema.js' %}"></script>
+    <script src="{% static 'js/componentes.js' %}" defer></script>
+</head>
+<body class="site-publico min-h-screen bg-base-100">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:bg-base-100 focus:p-3">Ir para o conteúdo</a>
+    {% if request.user.is_active and request.user.is_staff %}
+        {% url 'painel:inicio' as acesso_url %}
+    {% else %}
+        {% url 'candidatos:inicio' as acesso_url %}
+    {% endif %}
+    <header class="site-publico-header border-b border-base-300 bg-base-100">
+        <div class="site-publico-container flex min-h-14 items-center justify-between gap-3 md:min-h-16 md:gap-8">
+            <a href="{% url 'processos:lista' %}" class="inline-flex min-h-11 items-center py-2 text-sm leading-tight font-semibold tracking-tight text-portal-950 sm:text-base">
+                Portal de Processos Seletivos
+            </a>
+            <div class="flex shrink-0 items-center gap-1 md:gap-4">
+            <nav aria-label="Navegação principal" class="hidden items-center gap-6 md:flex">
+                {% include "processos/navegacao.html" %}
+            </nav>
+            <details class="portal-disclosure relative shrink-0 md:hidden" data-disclosure>
+                <summary class="portal-summary min-h-11 gap-1.5 text-sm font-semibold text-portal-900">
+                    Menu {% include "processos/icones.html" with nome="expandir" only %}
+                </summary>
+                <nav aria-label="Navegação principal" class="absolute top-full right-0 z-20 mt-2 grid w-56 max-w-[calc(100vw-2rem)] gap-1 rounded-md border border-base-300 bg-base-100 p-3 shadow-sm">
+                    {% include "processos/navegacao.html" %}
+                </nav>
+            </details>
+            {% include "componentes/tema.html" %}
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo" tabindex="-1" class="site-publico-entrada bg-base-100">
+        {% if messages %}<div class="site-publico-container pt-4">{% include "componentes/mensagens.html" %}</div>{% endif %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="border-t border-base-300 bg-base-100">
+        <div class="site-publico-container flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3 text-sm">
+            <p class="text-neutral">Portal de Processos Seletivos</p>
+            <a href="{{ acesso_url }}" class="site-publico-link inline-flex min-h-11 items-center">{% if request.user.is_active and request.user.is_staff %}Painel administrativo{% else %}Área do candidato{% endif %}</a>
+        </div>
+    </footer>
+</body>
+</html>

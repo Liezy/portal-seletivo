@@ -1,23 +1,27 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-    <h1 class="text-3xl font-semibold tracking-tight text-portal-950 sm:text-4xl">Área do candidato</h1>
-    <nav aria-label="Área do candidato" class="mt-5">
+<div class="produto-espaco site-publico-container {% if request.resolver_match.view_name == 'inscricoes:confirmar' %}produto-espaco-focado{% endif %}">
+    {% block cabecalho_area %}
+    <aside class="produto-candidato-nav">
+    <p class="text-lg font-semibold tracking-tight text-portal-950">Área do candidato</p>
+    <nav aria-label="Área do candidato" class="mt-3">
         {% with atual=request.resolver_match.view_name %}
-        <ul class="flex flex-wrap gap-x-5 border-b border-portal-200 text-sm font-medium text-portal-700 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:border-b-2 [&_a]:border-transparent [&_a:hover]:text-portal-950 [&_a[aria-current=page]]:border-portal-700 [&_a[aria-current=page]]:text-portal-950">
-            <li><a href="{% url 'candidatos:inicio' %}" {% if atual == 'candidatos:inicio' %}aria-current="page"{% endif %}>Processos disponíveis</a></li>
+        <ul class="produto-nav-pessoal">
+            <li><a href="{% url 'candidatos:inicio' %}" {% if atual == 'candidatos:inicio' %}aria-current="page"{% endif %}>Processos<span class="hidden lg:inline">&nbsp;disponíveis</span></a></li>
             <li><a href="{% url 'candidatos:inscricoes' %}" {% if atual == 'candidatos:inscricoes' %}aria-current="page"{% elif atual == 'inscricoes:comprovante' %}aria-current="location"{% endif %}>Minhas inscrições</a></li>
             <li><a href="{% url 'candidatos:dados' %}" {% if atual == 'candidatos:dados' %}aria-current="page"{% endif %}>Meus dados</a></li>
         </ul>
         {% endwith %}
     </nav>
-    {% for message in messages %}
-    <p role="status" class="alert alert-success mt-5">{{ message }}</p>
-    {% endfor %}
-    <section class="mt-6" aria-labelledby="titulo-secao">
-        <h2 id="titulo-secao" class="text-xl font-semibold tracking-tight text-portal-950">{% block titulo_secao %}{% endblock %}</h2>
+    </aside>
+    {% endblock %}
+    <div class="min-w-0">
+    {% include "componentes/mensagens.html" %}
+    <section class="{% block classe_secao %}mt-6{% endblock %}" aria-labelledby="titulo-secao">
+        {% block cabecalho_secao %}<h1 id="titulo-secao" class="produto-titulo">{% block titulo_secao %}{% endblock %}</h1>{% endblock %}
         {% block secao %}{% endblock %}
     </section>
+    </div>
 </div>
 {% endblock %}

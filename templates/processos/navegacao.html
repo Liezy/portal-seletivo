@@ -1,0 +1,12 @@
+<a href="{% url 'processos:lista' %}"
+   {% if request.resolver_match.view_name == 'processos:lista' %}aria-current="page"{% else %}aria-current="location"{% endif %}
+   class="site-publico-nav-link inline-flex min-h-11 items-center text-sm font-medium">Processos seletivos</a>
+<a href="{{ acesso_url }}" class="site-publico-nav-link inline-flex min-h-11 items-center text-sm font-medium">
+    {% if request.user.is_active and request.user.is_staff %}Painel administrativo{% else %}Área do candidato{% endif %}
+</a>
+{% if request.user.is_authenticated %}
+<form action="{% url 'candidatos:logout' %}" method="post" data-envio>
+    {% csrf_token %}
+    <button type="submit" data-texto-envio="Saindo…" class="btn btn-ghost btn-sm min-h-11">Sair</button>
+</form>
+{% endif %}

@@ -4,11 +4,11 @@
 
 {% block content %}
 <div class="flex flex-wrap items-center justify-between gap-4">
-    <h1 class="text-3xl font-semibold tracking-tight text-portal-950">Processos seletivos</h1>
-    <a href="{% url 'painel:novo_processo' %}" class="btn rounded-md bg-portal-900 text-white hover:bg-portal-700">Novo processo</a>
+    <h1 class="produto-titulo">Processos seletivos</h1>
+    <a href="{% url 'painel:novo_processo' %}" class="btn rounded-md btn-primary">Novo processo</a>
 </div>
 
-<form method="get" class="mt-6 flex flex-wrap items-end gap-3">
+<form method="get" class="produto-filtros mt-6 flex flex-wrap items-end gap-3">
     <div>
         <label for="situacao" class="mb-1 block text-sm font-medium">Situação</label>
         <select id="situacao" name="situacao" class="select">
@@ -22,10 +22,10 @@
 </form>
 
 {% if processos %}
-<div class="mt-5 overflow-x-auto rounded-lg border border-portal-200 bg-white" tabindex="0" role="region" aria-label="Processos cadastrados">
-    <table class="table">
-        <thead class="bg-portal-50 text-portal-900">
-            <tr>
+<div class="produto-painel mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="Processos cadastrados">
+    <table class="table painel-tabela" role="table">
+        <thead class="bg-portal-50 text-portal-900" role="rowgroup">
+            <tr role="row">
                 <th scope="col">Título</th>
                 <th scope="col">Situação</th>
                 <th scope="col">Inscrições</th>
@@ -33,21 +33,23 @@
                 <th scope="col">Ações</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             {% for processo in processos %}
-            <tr>
-                <th scope="row" class="min-w-40 font-semibold">{{ processo.titulo }}</th>
-                <td>{{ processo.get_situacao_display }}</td>
-                <td class="whitespace-nowrap">{{ processo.inicio_inscricoes|date:"d/m/Y" }} a {{ processo.fim_inscricoes|date:"d/m/Y" }}</td>
-                <td>
+            <tr role="row">
+                <th scope="row" role="rowheader" class="font-semibold lg:min-w-40">{{ processo.titulo }}</th>
+                <td role="cell">{% include "componentes/situacao_processo.html" with processo=processo only %}</td>
+                <td role="cell" class="painel-tabela-linha-inteira lg:whitespace-nowrap"><span aria-hidden="true" class="mr-1 text-neutral lg:hidden">Inscrições</span>{{ processo.inicio_inscricoes|date:"d/m/Y" }} a {{ processo.fim_inscricoes|date:"d/m/Y" }}</td>
+                <td role="cell">
                     {% if processo.publicado %}
                     <span class="badge bg-portal-100 text-portal-900">Publicado</span>
                     {% else %}
-                    <span class="badge bg-slate-100 text-slate-700">Não publicado</span>
+                    <span class="badge bg-base-200 text-neutral">Não publicado</span>
                     {% endif %}
                 </td>
-                <td>
-                    <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                <td role="cell" class="painel-tabela-linha-inteira">
+                    <details class="portal-disclosure" data-disclosure>
+                        <summary class="portal-summary min-h-11 w-fit gap-2 text-sm font-semibold text-portal-700">Ações {% include "processos/icones.html" with nome="expandir" only %}</summary>
+                        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-base-300 pt-2">
                         <a href="{% url 'painel:editar_processo' processo.pk %}" aria-label="Editar {{ processo.titulo }}" class="link text-portal-700">Editar</a>
                         <a href="{% url 'painel:publicacoes' processo.pk %}" aria-label="Publicações de {{ processo.titulo }}" class="link text-portal-700">Publicações</a>
                         <form action="{% url 'painel:visibilidade_processo' processo.pk %}" method="post">
@@ -58,8 +60,9 @@
                             <button name="acao" value="publicar" aria-label="Publicar {{ processo.titulo }}" class="link text-portal-700">Publicar</button>
                             {% endif %}
                         </form>
-                        <a href="{% url 'painel:excluir_processo' processo.pk %}" aria-label="Excluir {{ processo.titulo }}" class="link text-red-800">Excluir</a>
-                    </div>
+                        <a href="{% url 'painel:excluir_processo' processo.pk %}" aria-label="Excluir {{ processo.titulo }}" class="link text-error">Excluir</a>
+                        </div>
+                    </details>
                 </td>
             </tr>
             {% endfor %}
@@ -67,6 +70,6 @@
     </table>
 </div>
 {% else %}
-<p class="mt-5 rounded-lg border border-portal-200 bg-white p-5 text-sm text-slate-600">Nenhum processo encontrado.</p>
+<p class="produto-painel mt-5 p-5 text-sm text-neutral">Nenhum processo encontrado.</p>
 {% endif %}
 {% endblock %}

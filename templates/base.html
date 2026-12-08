@@ -1,17 +1,19 @@
 {% load static %}
 <!doctype html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR" data-theme="institucional">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Portal de Processos Seletivos{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script src="{% static 'js/tema.js' %}"></script>
+    <script src="{% static 'js/componentes.js' %}" defer></script>
 </head>
-<body class="flex min-h-screen flex-col bg-[#fafbf9] text-slate-900 antialiased">
-    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-white focus:p-3">
+<body class="flex min-h-screen flex-col">
+    <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:z-10 focus:bg-base-100 focus:p-3">
         Ir para o conteúdo
     </a>
-    <header class="border-b border-white/15 bg-portal-950 text-white">
+    <header class="site-publico-header border-b border-base-300 bg-base-100 text-portal-950">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 sm:px-8">
             <a href="{% url 'processos:lista' %}" class="text-base font-semibold tracking-tight">
                 Portal de Processos Seletivos
@@ -19,26 +21,27 @@
             <nav aria-label="Navegação principal" class="flex flex-wrap items-center gap-x-5">
                 <a href="{% url 'processos:lista' %}"
                    {% if request.resolver_match.view_name == 'processos:lista' %}aria-current="page"{% endif %}
-                   class="inline-flex min-h-10 items-center border-b border-transparent text-sm text-portal-100 hover:border-portal-200 aria-[current=page]:border-portal-200">
+                   class="site-publico-link inline-flex min-h-11 items-center text-sm">
                     Processos seletivos
                 </a>
                 {% if request.user.is_active and request.user.is_staff %}
                 <a href="{% url 'painel:inicio' %}"
-                   class="inline-flex min-h-10 items-center text-sm text-portal-100 hover:underline">
+                   class="site-publico-link inline-flex min-h-11 items-center text-sm">
                     Painel administrativo
                 </a>
                 {% else %}
                 <a href="{% url 'candidatos:inicio' %}"
-                   class="inline-flex min-h-10 items-center text-sm text-portal-100 hover:underline">
+                   class="site-publico-link inline-flex min-h-11 items-center text-sm">
                     Área do candidato
                 </a>
                 {% endif %}
                 {% if request.user.is_authenticated %}
                 <form action="{% url 'candidatos:logout' %}" method="post">
                     {% csrf_token %}
-                    <button type="submit" class="min-h-10 cursor-pointer text-sm text-portal-100 hover:underline">Sair</button>
+                    <button type="submit" class="btn btn-ghost btn-sm min-h-11">Sair</button>
                 </form>
                 {% endif %}
+                {% include "componentes/tema.html" %}
             </nav>
         </div>
     </header>

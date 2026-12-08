@@ -1,0 +1,15 @@
+{% if messages %}
+<div class="mb-4 space-y-2" data-mensagens>
+    {% for message in messages %}
+        {% if message.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+        <div class="alert alert-success alert-soft flex w-full max-w-sm items-center justify-between gap-3 rounded-box border border-base-300 bg-base-100 shadow-sm" data-toast>
+            <p role="status">{{ message }}</p>
+            <button type="button" class="btn btn-ghost btn-sm min-h-11" data-dispensar-toast hidden>Fechar</button>
+        </div>
+        {% else %}
+        <p class="alert alert-soft {% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert-error{% elif message.level == DEFAULT_MESSAGE_LEVELS.WARNING %}alert-warning{% else %}alert-info{% endif %}"
+           role="{% if message.level == DEFAULT_MESSAGE_LEVELS.ERROR %}alert{% else %}status{% endif %}">{{ message }}</p>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}

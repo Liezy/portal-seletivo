@@ -4,18 +4,21 @@
 {% block titulo_secao %}Minhas inscrições{% endblock %}
 
 {% block secao %}
-<ul class="mt-4 divide-y divide-portal-200 rounded-lg border border-portal-200 bg-white">
+<ul class="produto-lista mt-5">
     {% for inscricao in inscricoes %}
     <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
         <div class="min-w-0">
-            <h3 class="break-words font-semibold text-portal-950">{{ inscricao.processo.titulo }}</h3>
-            <p class="mt-1 break-all text-sm text-slate-600">Protocolo {{ inscricao.protocolo }}</p>
-            <p class="mt-1 text-sm text-slate-600">{{ inscricao.data_inscricao|date:"d/m/Y, H:i" }} · {{ inscricao.get_situacao_display }}</p>
+            <h2 class="break-words font-semibold text-portal-950">{{ inscricao.processo.titulo }}</h2>
+            <p class="mt-1 break-all text-sm text-neutral">Protocolo {{ inscricao.protocolo }}</p>
+            <p class="mt-2 text-sm text-neutral"><strong class="font-medium text-portal-900">{{ inscricao.get_situacao_display }}</strong> · {{ inscricao.data_inscricao|date:"d/m/Y, H:i" }}</p>
         </div>
-        <a href="{% url 'inscricoes:comprovante' inscricao.protocolo %}" class="link text-sm font-semibold text-portal-700">Consultar inscrição</a>
+        <a href="{% url 'inscricoes:comprovante' inscricao.protocolo %}" class="site-publico-link inline-flex min-h-11 items-center gap-2 text-sm font-semibold">Consultar inscrição {% include "processos/icones.html" with nome="avancar" only %}</a>
     </li>
     {% empty %}
-    <li class="px-5 py-4 text-sm text-slate-600">Você ainda não possui inscrições.</li>
+    <li class="px-5 py-4 text-sm text-neutral">
+        <p>Você ainda não possui inscrições.</p>
+        <a href="{% url 'candidatos:inicio' %}" class="link mt-2 inline-flex min-h-11 items-center font-semibold text-portal-700">Ver processos disponíveis</a>
+    </li>
     {% endfor %}
 </ul>
 {% endblock %}

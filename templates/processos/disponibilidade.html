@@ -1,0 +1,10 @@
+{% if processo.inscricoes_abertas %}
+    <span class="font-medium text-success">Inscrições abertas</span>
+    {% if prazo %}<span> até <time datetime="{{ processo.fim_inscricoes|date:'Y-m-d' }}">{{ processo.fim_inscricoes|date:"d/m/Y" }}</time></span>{% endif %}
+{% elif processo.fim_inscricoes < hoje %}
+    <span>Prazo de inscrição encerrado</span>
+{% elif processo.situacao == 'abertos' and processo.inicio_inscricoes > hoje %}
+    <span>Inscrições a partir de <time datetime="{{ processo.inicio_inscricoes|date:'Y-m-d' }}">{{ processo.inicio_inscricoes|date:"d/m/Y" }}</time></span>
+{% else %}
+    <span>Inscrições indisponíveis</span>
+{% endif %}

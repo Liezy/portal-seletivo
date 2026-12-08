@@ -1,0 +1,10 @@
+<div class="min-w-0">
+    {% if campo.field.widget.input_type == 'checkbox' %}
+    <label class="flex min-h-11 w-fit items-center gap-2 text-sm font-semibold">{{ campo }} {{ campo.label }}</label>
+    {% else %}
+    <label for="{{ campo.id_for_label }}" class="mb-1.5 block text-sm font-semibold text-portal-950">{{ campo.label }}</label>
+    {{ campo }}
+    {% endif %}
+    {% if campo.help_text %}<p id="{{ campo.auto_id }}_helptext" class="mt-1.5 text-sm leading-relaxed text-neutral">{{ campo.help_text }}</p>{% endif %}
+    {% if campo.errors %}<div class="mt-1.5 text-sm text-error">{{ campo.errors }}</div>{% endif %}
+</div>
